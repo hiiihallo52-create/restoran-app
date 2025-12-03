@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Pemesanan Restoran</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      background-color: #ffeef4;
+    }
+  </style>
+</head>
+
+<body class="font-sans">
+
+  <!-- HEADER -->
+  <header class="bg-pink-500 text-white py-5 text-center shadow-md flex flex-col items-center gap-3">
+
+    <img src="assets/images/logo.webp" 
+         alt="Logo Agnes Restaurant" 
+         class="w-24 h-24 rounded-full shadow-lg border-2 border-white object-cover">
+
+    <h1 class="text-3xl font-bold">Sistem Pemesanan Restoran</h1>
+  </header>
+
+  <main class="p-6 max-w-4xl mx-auto">
+
+    <!-- FORM PEMESANAN -->
+    <section class="bg-white p-6 rounded-xl shadow-md mb-10">
+      <h2 class="text-2xl font-semibold text-pink-600 mb-4">Pemesanan Meja</h2>
+
+      <form id="formPemesanan" class="flex flex-col gap-3">
+
+        <label class="font-medium">Nama:</label>
+        <input id="nama" type="text" required
+          class="border rounded-md p-2 focus:ring-2 focus:ring-pink-400">
+
+        <label class="font-medium">No HP:</label>
+        <input id="hp" type="text" required
+          class="border rounded-md p-2 focus:ring-2 focus:ring-pink-400">
+
+        <label class="font-medium">Meja:</label>
+        <select id="meja" required
+          class="border rounded-md p-2 focus:ring-2 focus:ring-pink-400">
+          <option value="1">Meja 1</option>
+          <option value="2">Meja 2</option>
+          <option value="3">Meja 3</option>
+          <option value="4">Meja 4</option>
+          <option value="5">Meja 5</option>
+        </select>
+
+        <label class="font-medium">Tanggal:</label>
+        <input id="tanggal" type="date" required
+          class="border rounded-md p-2 focus:ring-2 focus:ring-pink-400">
+
+        <button type="submit"
+          class="mt-3 bg-pink-500 hover:bg-pink-600 text-white p-2 rounded-md">
+          Pesan
+        </button>
+
+      </form>
+    </section>
+
+    <!-- DAFTAR MEJA -->
+    <section class="bg-white p-6 rounded-xl shadow-md mb-10">
+      <h2 class="text-2xl font-semibold text-pink-600 mb-4">Daftar Meja</h2>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+
+        <div id="meja-1" class="p-3 rounded-lg text-white text-center bg-green-500">
+          <p class="font-bold">Meja 1 – Tersedia</p>
+          <p class="text-sm">Kapasitas: 2 Orang</p>
+        </div>
+
+        <div id="meja-2" class="p-3 rounded-lg text-white text-center bg-red-500">
+          <p class="font-bold">Meja 2 – Terisi</p>
+          <p class="text-sm">Kapasitas: 4 Orang</p>
+        </div>
+
+        <div id="meja-3" class="p-3 rounded-lg text-white text-center bg-green-500">
+          <p class="font-bold">Meja 3 – Tersedia</p>
+          <p class="text-sm">Kapasitas: 2 Orang</p>
+        </div>
+
+        <div id="meja-4" class="p-3 rounded-lg text-white text-center bg-green-500">
+          <p class="font-bold">Meja 4 – Tersedia</p>
+          <p class="text-sm">Kapasitas: 6 Orang</p>
+        </div>
+
+        <div id="meja-5" class="p-3 rounded-lg text-white text-center bg-red-500">
+          <p class="font-bold">Meja 5 – Terisi</p>
+          <p class="text-sm">Kapasitas: 4 Orang</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- LAPORAN PEMESANAN -->
+    <section class="bg-white p-6 rounded-xl shadow-md mb-10">
+      <h2 class="text-2xl font-semibold text-pink-600 mb-4">Laporan Pemesanan</h2>
+
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse">
+          <thead>
+            <tr class="bg-pink-500 text-white">
+              <th class="p-2 border">Nama</th>
+              <th class="p-2 border">No HP</th>
+              <th class="p-2 border">Meja</th>
+              <th class="p-2 border">Tanggal</th>
+              <th class="p-2 border">Status</th>
+              <th class="p-2 border">Aksi</th>
+            </tr>
+          </thead>
+
+          <tbody id="laporanBody">
+            <tr>
+              <td class="p-2 border">Agnes</td>
+              <td class="p-2 border">08123456789</td>
+              <td class="p-2 border">2</td>
+              <td class="p-2 border">2025-12-01</td>
+              <td class="p-2 border">Terisi</td>
+              <td class="p-2 border text-center">
+                <button onclick="hapusRow(this, 2)"
+                  class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
+                  Hapus
+                </button>
+              </td>
+            </tr>
+
+            <tr class="bg-pink-50">
+              <td class="p-2 border">Budi</td>
+              <td class="p-2 border">08987654321</td>
+              <td class="p-2 border">5</td>
+              <td class="p-2 border">2025-12-01</td>
+              <td class="p-2 border">Terisi</td>
+              <td class="p-2 border text-center">
+                <button onclick="hapusRow(this, 5)"
+                  class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
+                  Hapus
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="bg-pink-500 text-white text-center py-4">
+    <p>&copy; 2025 Restaurant Booking</p>
+  </footer>
+
+  <!-- SCRIPT FUNGSI -->
+  <script>
+    // Tambah pemesanan
+    document.getElementById("formPemesanan").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const nama = document.getElementById("nama").value;
+      const hp = document.getElementById("hp").value;
+      const meja = document.getElementById("meja").value;
+      const tanggal = document.getElementById("tanggal").value;
+
+      const body = document.getElementById("laporanBody");
+      const row = document.createElement("tr");
+
+      row.innerHTML = `
+        <td class="p-2 border">${nama}</td>
+        <td class="p-2 border">${hp}</td>
+        <td class="p-2 border">${meja}</td>
+        <td class="p-2 border">${tanggal}</td>
+        <td class="p-2 border">Terisi</td>
+        <td class="p-2 border text-center">
+          <button onclick="hapusRow(this, ${meja})"
+            class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
+            Hapus
+          </button>
+        </td>
+      `;
+
+      body.appendChild(row);
+
+      // Ubah status meja
+      const mejaBox = document.getElementById("meja-" + meja);
+      mejaBox.classList.remove("bg-green-500");
+      mejaBox.classList.add("bg-red-500");
+      mejaBox.querySelector(".font-bold").textContent = `Meja ${meja} – Terisi`;
+
+      document.getElementById("formPemesanan").reset();
+
+      alert("Pemesanan berhasil ditambahkan!");
+    });
+
+    // Hapus pemesanan
+    function hapusRow(button, meja) {
+      if (confirm("Yakin hapus pemesanan ini?")) {
+
+        const row = button.parentElement.parentElement;
+        row.remove();
+
+        const mejaBox = document.getElementById("meja-" + meja);
+        mejaBox.classList.remove("bg-red-500");
+        mejaBox.classList.add("bg-green-500");
+        mejaBox.querySelector(".font-bold").textContent = `Meja ${meja} – Tersedia`;
+
+      }
+    }
+  </script>
+
+</body>
+</html>

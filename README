@@ -1,0 +1,97 @@
+# 📌 Sistem Pemesanan Restoran
+
+Sistem Pemesanan Restoran adalah aplikasi front-end sederhana yang dibuat menggunakan **HTML**, **TailwindCSS**, dan **JavaScript**. Aplikasi ini digunakan untuk melakukan pemesanan meja, melihat status ketersediaan meja, dan menampilkan laporan pemesanan.
+
+---
+
+## ✨ Teknologi yang Digunakan
+- **HTML5** – Struktur halaman
+- **TailwindCSS (CDN)** – Styling cepat dan responsif
+- **JavaScript** – Logika pemesanan & manipulasi DOM
+- **CSS Custom** – Background halaman
+
+---
+
+## 📂 Fitur Utama
+
+### 1️⃣ Form Pemesanan
+Pengguna dapat mengisi:
+- Nama
+- Nomor HP
+- Meja
+- Tanggal
+
+Setelah menekan tombol **Pesan**:
+- Data otomatis ditambahkan ke tabel laporan
+- Status meja berubah menjadi **Terisi**
+- Form di-reset otomatis
+
+---
+
+### 2️⃣ Daftar Status Meja
+Menampilkan daftar meja dengan status:
+- 🟢 **Tersedia** (bg-green-500)
+- 🔴 **Terisi** (bg-red-500)
+
+Status akan berubah sesuai data pemesanan dan penghapusan.
+
+---
+
+### 3️⃣ Laporan Pemesanan
+Tabel berisi daftar seluruh pemesanan:
+- Nama
+- Nomor HP
+- Nomor Meja
+- Tanggal
+- Status Pemesanan
+- Tombol **Hapus**
+
+Ketika tombol *Hapus* ditekan:
+- Baris tabel dihapus
+- Status meja otomatis kembali **Tersedia**
+
+---
+
+## 🧠 Cara Kerja JavaScript
+### ➤ Menambah Pesanan
+- Ambil input dari form
+- Generate `<tr>` baru
+- Append ke tabel laporan
+- Update status meja
+- Reset form
+
+### ➤ Menghapus Pesanan
+- Menghapus baris terkait
+- Mengembalikan warna & status meja ke **Tersedia**
+
+Semua logika menggunakan JavaScript DOM tanpa library tambahan.
+
+---
+
+## ▶️ Cara Menjalankan
+1. Pastikan folder berisi:
+   - `index.html`
+   - `assets/images/logo.webp`
+2. Buka file **index.html** menggunakan browser.
+3. Aplikasi langsung berjalan tanpa instalasi tambahan.
+
+---
+
+## 📝 Catatan
+- Karena ini **pure front-end**, data tidak tersimpan permanen (hilang saat refresh).
+- Untuk pengembangan selanjutnya bisa ditambahkan:
+  - Backend (Node.js, PHP, Laravel)
+  - Database (MySQL, Firebase)
+  - Login Admin
+  - Validasi nomor HP & tanggal
+
+---
+
+## 📷 Screenshot (Opsional)
+Tambahkan screenshot UI jika ingin upload ke GitHub.
+
+---
+
+## 📄 Lisensi
+Proyek ini bebas digunakan untuk pembelajaran dan pengembangan.
+
